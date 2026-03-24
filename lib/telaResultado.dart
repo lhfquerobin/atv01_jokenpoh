@@ -1,15 +1,56 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 class TelaResultado extends StatefulWidget {
-  const TelaResultado({super.key});
+  final int escolhaUsuario;
+
+  const TelaResultado({super.key, required this.escolhaUsuario});
 
   @override
-  State<TelaResultado> createState() => _TelaResultadoState();
+  State<TelaResultado> createState() =>
+      _TelaResultadoState(escolhaUsuario: escolhaUsuario);
 }
 
 class _TelaResultadoState extends State<TelaResultado> {
+  final int escolhaUsuario;
+
+  _TelaResultadoState({required this.escolhaUsuario});
+
+  var random = Random();
+  late int escolhaBot;
+  var resultado = 1;
+
+  void geraEscolhaBot() {
+    escolhaBot = random.nextInt(3);
+  }
+
+  void gerarResultado() {
+    if (escolhaUsuario == escolhaBot) resultado = 2;
+    if ((escolhaUsuario == 1 && escolhaBot == 0) ||
+        (escolhaUsuario == 2 && escolhaBot == 1) ||
+        (escolhaUsuario == 0 && escolhaBot == 2)) {
+      resultado = 0;
+      return;
+    }
+  }
+
+  Map vitoria = {
+    0: 'images/icons8-vitoria-48.png',
+    1: 'images/icons8-perder-48.png',
+    2: 'images/icons8-aperto-de-maos-100.png'
+  };
+
+  Map opcoesEscolha = {
+    0: 'images/pedra.png',
+    1: 'images/papel.png',
+    2: 'images/tesoura.png',
+  };
+
   @override
   Widget build(BuildContext context) {
+    geraEscolhaBot();
+    gerarResultado();
     return Scaffold(
       body: Column(
         children: [
@@ -31,7 +72,7 @@ class _TelaResultadoState extends State<TelaResultado> {
 
           const SizedBox(height: 50),
 
-          Image.asset("images/papel.png"),
+          Image.asset(opcoesEscolha[escolhaBot]),
 
           const SizedBox(height: 10),
 
@@ -42,7 +83,7 @@ class _TelaResultadoState extends State<TelaResultado> {
 
           const SizedBox(height: 60),
 
-          Image.asset("images/pedra.png"),
+          Image.asset(opcoesEscolha[escolhaUsuario]),
 
           const SizedBox(height: 10),
 
@@ -54,13 +95,14 @@ class _TelaResultadoState extends State<TelaResultado> {
           const SizedBox(height: 60),
 
           Image.asset(
-            "images/icons8-perder-48.png",
+            vitoria[resultado],
             width: 140,
             height: 140,
-            fit: BoxFit.cover,),
+            fit: BoxFit.cover,
+          ),
 
           const Text(
-            "Você Perdeu/venceu",
+            "Você Perdeu/Venceu",
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
 
@@ -68,6 +110,7 @@ class _TelaResultadoState extends State<TelaResultado> {
 
           ElevatedButton(
             onPressed: () {
+              Navigator.pop(context);
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.red,
@@ -84,7 +127,7 @@ class _TelaResultadoState extends State<TelaResultado> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-          )
+          ),
         ],
       ),
     );
