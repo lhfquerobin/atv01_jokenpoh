@@ -31,6 +31,10 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  _trocarTela(int escolhaUsuario) {
+    Navigator.push(context, MaterialPageRoute(builder: (context) => TelaResultado(escolhaUsuario: escolhaUsuario)));
+  }
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -68,9 +72,24 @@ class _MyHomePageState extends State<MyHomePage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Image.asset("images/pedra.png", width: 100),
-              Image.asset("images/papel.png", width: 100),
-              Image.asset("images/tesoura.png", width: 100),
+              GestureDetector(
+                child: Image.asset("images/pedra.png", width: 100),
+                onTap: () {
+                  _trocarTela(0);
+                },
+              ),
+              GestureDetector(
+                child: Image.asset("images/papel.png", width: 100),
+                onTap: () {
+                  _trocarTela(1);
+                },
+              ),
+              GestureDetector(
+                child: Image.asset("images/tesoura.png", width: 100),
+                onTap: () {
+                  _trocarTela(2);
+                },
+              ),
             ],
           ),
         ],
